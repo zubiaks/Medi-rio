@@ -62,7 +62,7 @@ async function runAction(action: ReturnType<typeof actionsForSearchItem>[number]
 
         <template v-if="details">
           <div class="search-detail-hero">
-            <img v-if="item.imageUrl" :src="item.imageUrl" :alt="" />
+            <img v-if="item.imageUrl" :src="item.imageUrl" alt="" />
             <span v-else class="global-search-fallback" aria-hidden="true">◇</span>
             <div>
               <p v-if="item.description">{{ item.description }}</p>

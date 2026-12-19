@@ -296,7 +296,7 @@ function clearHistory(): void {
             <header><h3>{{ group.label }}</h3><span>{{ group.total }}</span></header>
             <div :class="view === 'grid' ? 'global-search-grid' : 'global-search-list'">
               <button v-for="item in group.items" :key="`${item.entity}-${item.id}`" type="button" class="global-search-card" @click="selectedItem = item">
-                <img v-if="item.imageUrl" :src="item.imageUrl" :alt="" loading="lazy" />
+                <img v-if="item.imageUrl" :src="item.imageUrl" alt="" loading="lazy" />
                 <span v-else class="global-search-fallback" aria-hidden="true">◇</span>
                 <span class="global-search-card-body"><strong>{{ item.title }}</strong><small>{{ item.subtitle || entityLabels[item.entity] }}</small><span v-if="item.description">{{ item.description }}</span><code>{{ item.id }}</code><span v-if="item.entity === 'titles'" class="comparison-action" role="button" tabindex="0" @click.stop="addComparison(item)" @keydown.enter.stop="addComparison(item)">Comparar</span></span>
               </button>

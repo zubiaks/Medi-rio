@@ -1,4 +1,4 @@
-/** Mediário | ZIP 12A — listas persistentes por utilizador. */
+﻿/** MediÃ¡rio | ZIP 12A â€” listas persistentes por utilizador. */
 migrate((app) => {
   const users = app.findCollectionByNameOrId("users");
 
@@ -63,9 +63,11 @@ migrate((app) => {
     activity.fields.add(new TextField({ name: "mensagem", max: 500 }));
     activity.fields.add(new JSONField({ name: "snapshot_anterior", maxSize: 1048576 }));
     activity.fields.add(new JSONField({ name: "snapshot_posterior", maxSize: 1048576 }));
+    activity.fields.add(new AutodateField({ name: "created", onCreate: true, onUpdate: false }));
+    activity.fields.add(new AutodateField({ name: "updated", onCreate: true, onUpdate: true }));
     activity.indexes = ["CREATE INDEX idx_list_activity ON listas_atividades (lista, created)"];
     app.save(activity);
   }
 }, (_app) => {
-  // Rollback não destrutivo para proteger listas criadas após a migração.
+  // Rollback nÃ£o destrutivo para proteger listas criadas apÃ³s a migraÃ§Ã£o.
 });

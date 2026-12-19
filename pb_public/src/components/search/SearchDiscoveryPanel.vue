@@ -29,7 +29,7 @@ onMounted(load);
       <header><div><h4>{{ shelf.title }}</h4><p>{{ shelf.description }}</p></div><span>{{ shelf.items.length }}</span></header>
       <div class="discovery-rail">
         <button v-for="item in shelf.items" :key="item.id" type="button" class="discovery-card" @click="emit('select', item)">
-          <img v-if="item.imageUrl" :src="item.imageUrl" :alt="" loading="lazy" />
+          <img v-if="item.imageUrl" :src="item.imageUrl" alt="" loading="lazy" />
           <span v-else class="global-search-fallback" aria-hidden="true">◇</span>
           <strong>{{ item.title }}</strong><small>{{ item.subtitle || item.provider || "Título" }}</small>
         </button>
